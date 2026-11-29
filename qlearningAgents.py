@@ -35,8 +35,7 @@ class QLearningAgent(ReinforcementAgent):
     def __init__(self, **args):
         "You can initialize Q-values here..."
         ReinforcementAgent.__init__(self, **args)
-
-        "*** YOUR CODE HERE ***"
+        self.q_values = util.Counter() # initializing q-values for each state action pair 
 
     def getQValue(self, state, action):
         """
@@ -44,8 +43,9 @@ class QLearningAgent(ReinforcementAgent):
           Should return 0.0 if we have never seen a state
           or the Q node value otherwise
         """
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        state_action_pair = (state, action) # creating a state action pair 
+        q_value = self.q_values[state_action_pair] # getting the q_value of the state action pair 
+        return q_value # returning the q_value
 
     def computeValueFromQValues(self, state):
         """
@@ -54,8 +54,24 @@ class QLearningAgent(ReinforcementAgent):
           there are no legal actions, which is the case at the
           terminal state, you should return a value of 0.0.
         """
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        possible_actions = self.getLegalActions(state) # getting all possible legal actions for the current state 
+        total_possible_actions = len(possible_actions) # getting the total number of possible actions 
+
+        # checking if there are no legal moves then return 0.0
+        if total_possible_actions == 0: 
+          return 0.0 
+
+        best_q_value = float('-inf') # initializing the best q_value 
+
+        # going through all the possible actions 
+        for action in possible_actions: 
+          current_q_value = self.getQValue(state, action) # getting the q_value of the current action 
+
+          # checking if the current action q_value is higher than the best q_value 
+          if best_q_value < current_q_value: 
+            best_q_value = current_q_value # updating the best q_value found so far 
+      
+        return best_q_value # returning the max q_value 
 
     def computeActionFromQValues(self, state):
         """
