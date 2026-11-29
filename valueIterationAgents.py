@@ -50,6 +50,30 @@ class ValueIterationAgent(ValueEstimationAgent):
           value iteration, V_k+1(...) depends on V_k(...)'s.
         """
         "*** YOUR CODE HERE ***"
+        all_states = self.mdp.getStates() # getting all states in MDP
+        total_iterations = self.iterations # getting the total number of iterations 
+
+        # going through the total iterations 
+        for i in range(total_iterations): 
+            new_values = util.Counter() # storing all the new state values 
+
+            # going through each state in MDP 
+            for state in all_states: 
+                is_terminal = self.mdp.isTerminal(state) # checking if the current state is a terminal state 
+
+                if is_terminal: 
+                    new_values[state] = 0 # if it is a terminal state then the value would be 0 
+                else:  
+                    best_action = self.computeActionFromValues(state) # getting the best action for the current state 
+                    
+                    # checking if there is no best action (no legal move)
+                    if best_action is None: 
+                        new_values[state] = 0 # setting the value to 0 if there are no legal moves
+                    else: 
+                        best_q_value = self.computeQValueFromValues(state, best_action) # calculating the q_value of the best action 
+                        new_values[state] = best_q_value # storing the new value of the current state 
+
+            self.values = new_values # updating the state values after completing the entire iteration 
 
     def getValue(self, state):
         """
@@ -62,8 +86,19 @@ class ValueIterationAgent(ValueEstimationAgent):
           Compute the Q-value of action in state from the
           value function stored in self.values.
         """
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        q_value = 0 # storing the q_value
+        all_transitions_probs = self.mdp.getTransitionStatesAndProbs(state, action) # getting all possible next transition states and probabilites
+        
+        # going through all the transition states and probabilities 
+        for next_state, probability in all_transitions_probs: 
+            reward = self.mdp.getReward(state, action, next_state) # getting the reward for going to the next state 
+            next_value = self.values[next_state] # getting the current value of the next state 
+            discounted_value = self.discount * next_value # getting the discounted value by applying the discount factor 
+            total_value = reward + discounted_value # adding the reward and discounted future value
+            expected_value = probability * total_value # multiplying total value by the probability of the transition 
+            q_value += expected_value # updating the overall q_value
+
+        return q_value
 
     def computeActionFromValues(self, state):
         """
@@ -74,8 +109,26 @@ class ValueIterationAgent(ValueEstimationAgent):
           there are no legal actions, which is the case at the
           terminal state, you should return None.
         """
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        possible_actions = self.mdp.getPossibleActions(state) # getting all the possible actions for the current state 
+        total_possible_actions = len(possible_actions) # getting the total number of possible actions 
+        
+        # checking if there are any possible/legal actions 
+        if total_possible_actions == 0: 
+            return None
+
+        best_action = None # initializing the best action  
+        best_q_value = float('-inf') # initializing the best q value 
+
+        # going through all possible actions 
+        for action in possible_actions: 
+            current_q_value = self.computeQValueFromValues(state, action) # calculating the q value of the current action 
+            
+            # checking if the current action has a higher q_value
+            if best_q_value < current_q_value: 
+                best_q_value = current_q_value # updating best q_value to the higher q_value
+                best_action = action # updating the best action so far
+        
+        return best_action # returning the action that has the best q_value
 
     def getPolicy(self, state):
         return self.computeActionFromValues(state)
