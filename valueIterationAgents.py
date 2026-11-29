@@ -49,7 +49,6 @@ class ValueIterationAgent(ValueEstimationAgent):
           Run the value iteration algorithm. Note that in standard
           value iteration, V_k+1(...) depends on V_k(...)'s.
         """
-        "*** YOUR CODE HERE ***"
         all_states = self.mdp.getStates() # getting all states in MDP
         total_iterations = self.iterations # getting the total number of iterations 
 
