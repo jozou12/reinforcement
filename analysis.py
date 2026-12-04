@@ -43,9 +43,9 @@ def question2c():
     """
       Prefer the distant exit (+10), risking the cliff (-10).
     """
-    answerDiscount = 0.5
-    answerNoise = 0
-    answerLivingReward = 0
+    answerDiscount = 0.5 # higher discount so the distant exit has more value
+    answerNoise = 0 # no noise so the agent never slips into an exit or the cliff by accident
+    answerLivingReward = 0 # no living reward so the agent is not pushed toward the shorter path
     return answerDiscount, answerNoise, answerLivingReward
     # If not possible, return 'NOT POSSIBLE'
 
