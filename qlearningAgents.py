@@ -79,8 +79,23 @@ class QLearningAgent(ReinforcementAgent):
           are no legal actions, which is the case at the terminal state,
           you should return None.
         """
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        possible_actions = self.getLegalActions(state) # getting all possible legal actions for the current state 
+        total_possible_actions = len(possible_actions) # getting the total number of possible actions 
+
+        # checking if there are no legal moves then return None
+        if total_possible_actions == 0: 
+            return None 
+        
+        best_q_value = self.computeValueFromQValues(state)
+        best_actions = []
+
+        for action in possible_actions:
+            current_q_Value = self.getQValue(state, action)
+            # checking if the current action q_value matches the best q_value 
+            if current_q_Value >= best_q_value:
+                best_actions.append(action) # adding the current action to the list of best actions 
+        best_action = random.choice(best_actions) # breaking ties randomly among the best actions 
+        return best_action
 
     def getAction(self, state):
         """Provided action selection for Gridworld and Crawler.
@@ -103,8 +118,13 @@ class QLearningAgent(ReinforcementAgent):
           NOTE: You should never call this function,
           it will be called on your behalf
         """
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        old_q_value = self.getQValue(state,action) # getting the current q_value of the state action pair 
+        next_value = self.computeValueFromQValues(nextState) # getting the max q_value of the next state 
+        discounted_value = self.discount * next_value # getting the discounted value by applying the discount factor 
+        sample = reward + discounted_value # adding the reward and discounted future value 
+        new_q_value = (1 - self.alpha) * old_q_value + self.alpha * sample # blending the old q_value and the sample using the learning rate 
+        state_action_pair = (state, action) # creating a state action pair 
+        self.q_values[state_action_pair] = new_q_value # storing the updated q_value
 
     def getPolicy(self, state):
         return self.computeActionFromQValues(state)
