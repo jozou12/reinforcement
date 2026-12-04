@@ -23,9 +23,9 @@ def question2a():
     """
       Prefer the close exit (+1), risking the cliff (-10).
     """
-    answerDiscount = None
-    answerNoise = None
-    answerLivingReward = None
+    answerDiscount = 0.1 # low discount so the distant exit (+10) is worth less than the close exit (+1)
+    answerNoise = 0 # no noise so the agent never slips into the cliff and can take the shorter path
+    answerLivingReward = 0 # no living reward since the low discount already makes the close exit better
     return answerDiscount, answerNoise, answerLivingReward
     # If not possible, return 'NOT POSSIBLE'
 
@@ -33,9 +33,9 @@ def question2b():
     """
       Prefer the close exit (+1), but avoiding the cliff (-10).
     """
-    answerDiscount = None
-    answerNoise = None
-    answerLivingReward = None
+    answerDiscount = 0.3 # slightly higher discount so the longer safe path still has some value
+    answerNoise = 0.3 # some noise so walking next to the cliff becomes risky
+    answerLivingReward = 0 # no living reward so the agent is not pushed toward the shorter path
     return answerDiscount, answerNoise, answerLivingReward
     # If not possible, return 'NOT POSSIBLE'
 
@@ -43,9 +43,9 @@ def question2c():
     """
       Prefer the distant exit (+10), risking the cliff (-10).
     """
-    answerDiscount = None
-    answerNoise = None
-    answerLivingReward = None
+    answerDiscount = 0.5
+    answerNoise = 0
+    answerLivingReward = 0
     return answerDiscount, answerNoise, answerLivingReward
     # If not possible, return 'NOT POSSIBLE'
 
@@ -53,9 +53,9 @@ def question2d():
     """
       Prefer the distant exit (+10), avoiding the cliff (-10).
     """
-    answerDiscount = None
-    answerNoise = None
-    answerLivingReward = None
+    answerDiscount = 0.5 # higher discount so the distant exit (+10) is worth more than the close exit (+1)
+    answerNoise = 0.3 # some noise so walking next to the cliff becomes risky
+    answerLivingReward = 0 # no living reward so the agent is not pushed toward the shorter path
     return answerDiscount, answerNoise, answerLivingReward
     # If not possible, return 'NOT POSSIBLE'
 
@@ -63,9 +63,9 @@ def question2e():
     """
       Avoid both exits and the cliff (so an episode should never terminate).
     """
-    answerDiscount = None
-    answerNoise = None
-    answerLivingReward = None
+    answerDiscount = 0.8 # high discount so the agent values collecting living reward far into the future
+    answerNoise = 0 # no noise so the agent never slips into an exit or the cliff by accident
+    answerLivingReward = 4 # large living reward so staying forever (4 / (1 - 0.8) = 20) is better than any exit (+10)
     return answerDiscount, answerNoise, answerLivingReward
     # If not possible, return 'NOT POSSIBLE'
 
